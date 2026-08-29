@@ -1,8 +1,8 @@
 from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import JSONResponse
 import torch
-import torch.nn as nn
-from torchvision import models, transforms
+import timm
+from torchvision import transforms
 from PIL import Image
 import io
 
@@ -30,11 +30,7 @@ ACTIONS = {
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 def load_model():
-    model = models.efficientnet_b0(weights=None)
-    model.classifier = nn.Sequential(
-        nn.Dropout(p=0.3),
-        nn.Linear(model.classifier[1].in_features, 5)
-    )
+    model = timm.create_model("efficientnet_b0", pretrained=False, num_classes=5)
     model.load_state_dict(torch.load("models/best_model.pth", map_location=device))
     model.eval()
     return model.to(device)
