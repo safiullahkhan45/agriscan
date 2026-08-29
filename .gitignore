@@ -1,0 +1,25 @@
+# data — raw images, processed zips, audit reports (all generated/binary)
+data/
+*.zip
+
+# model weights and checkpoints
+models/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.h5
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# jupyter
+.ipynb_checkpoints/
+
+# environments and IDE
+.venv
+.env
+.vscode
